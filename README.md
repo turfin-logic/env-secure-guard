@@ -2,7 +2,6 @@
 
 A zero-dependency, edge-ready, and strongly typed environment variable validator designed specifically for edge runtimes (Cloudflare Workers, Vercel Edge).
 
-[![npm version](https://badge.fury.io/js/env-secure-guard.svg)](https://badge.fury.io/js/env-secure-guard)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 ## Why this exists?
@@ -11,13 +10,21 @@ Large-scale applications and serverless edge functions fail silently when necess
 `env-secure-guard` solves this by providing a highly optimized execution path with built-in TypeScript inference without a single external dependency.
 
 ## Installation
+
+> **Note:** Not yet published to npm. Install from source for now:
+
 ```bash
-npm install env-secure-guard
+git clone https://github.com/turfin-logic/env-secure-guard.git
+cd env-secure-guard
+npm install
+npm run build
 ```
+
+Then import the built module from `dist/`, or copy `src/index.ts` directly into your project.
 
 ## Usage
 ```typescript
-import { validateEnv } from 'env-secure-guard';
+import { validateEnv } from './dist';
 
 // Pass your schema and the env source (e.g. process.env or ctx.env)
 const env = validateEnv({
