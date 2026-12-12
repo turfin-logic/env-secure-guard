@@ -36,14 +36,14 @@ const env = validateEnv({
 console.log(`Server starting on port ${env.PORT}`);
 ```
 
-## 🔋 Tested Runtimes
+## 🔋 Runtime Compatibility
 Edge behavior can be surprisingly inconsistent, especially when identifying the point at which environment variables become available (build time vs run time). `env-secure-guard` is purely runtime and expects the environment variables object to be explicitly passed during the execution phase.
 
-**We have explicitly tested and support the following environments:**
-*   **Node.js** (v18+)
-*   **Vercel Edge** (Next.js Edge API routes and Middleware)
-*   **Cloudflare Workers** (using `ctx.env`)
-*   **Deno / Bun**
+**Designed for runtime-explicit JavaScript environments:**
+*   **Node.js** (v18+, verified in unit tests)
+*   **Vercel Edge** (Next.js Edge API routes and Middleware, pass `process.env`)
+*   **Cloudflare Workers** (pass `ctx.env`)
+*   **Deno / Bun** (pass explicit env record)
 
 ## 🛑 Error Messaging
 Debugging silent deployment failures at midnight is no fun. `env-secure-guard` is designed to throw explicit, actionable error messages instead of generic type errors.

@@ -6,7 +6,8 @@
   "types": "dist/index.d.ts",
   "scripts": {
     "build": "tsc",
-    "test": "node --test",
+    "test": "npm run build && node --test",
+    "typecheck": "tsc --noEmit",
     "prepublishOnly": "npm run build"
   },
   "keywords": [
@@ -17,7 +18,7 @@
     "typescript",
     "zero-dependency"
   ],
-  "author": "MangaVerse Developer",
+  "author": "turfin-logic",
   "license": "MIT",
   "devDependencies": {
     "typescript": "^5.0.0"
