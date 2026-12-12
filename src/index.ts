@@ -9,7 +9,12 @@ export interface EnvSchema {
   };
 }
 
-export function validateEnv<T extends Record<string, any>>(schema: EnvSchema, env: Record<string, string | undefined> = process.env): T {
+declare const process: { env: Record<string, string | undefined> } | undefined;
+
+export function validateEnv<T extends Record<string, any>>(
+  schema: EnvSchema,
+  env: Record<string, string | undefined> = typeof process !== 'undefined' ? process.env : {}
+): T {
   const result: any = {};
   const errors: string[] = [];
 
